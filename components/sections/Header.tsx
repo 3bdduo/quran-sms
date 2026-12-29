@@ -17,6 +17,7 @@ const links = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "عن المدرسة" },
   { href: "/curriculum", label: "المناهج" },
+  { href: "/quran", label: "القرآن" },
   { href: "/blog", label: "المدونة" },
   { href: "/media", label: "المكتبة" },
   { href: "/contact", label: "تواصل معنا" },
