@@ -27,6 +27,7 @@ import { Loader } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import { StudentSelectorModal } from "@/components/edu/StudentSelectorModal";
 import type { EduGroupItem, ExamItem, Student, GroupItem } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 export default function TeacherEduGroupsPage() {
   const { user } = useAuth();
@@ -52,7 +53,7 @@ export default function TeacherEduGroupsPage() {
   const [showStudentPicker, setShowStudentPicker] = useState(false);
 
   // Attendance State
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateISO();
   const [attDate, setAttDate] = useState(today);
   const [attRecords, setAttRecords] = useState<
     { student_id: string; student_name: string; group_name?: string; status: string }[]

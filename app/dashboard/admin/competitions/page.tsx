@@ -50,6 +50,7 @@ import type {
   GroupItem,
   SingleCompetitionResult,
 } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 const ARABIC_ALPHABET = [
   "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر",
@@ -159,7 +160,7 @@ export default function AdminCompetitionsPage() {
   const [examForm, setExamForm] = useState({
     name: "",
     maxScore: 100,
-    date: new Date().toISOString().slice(0, 10),
+    date: localDateISO(),
     scores: [] as { studentId: string; score: number }[],
   });
 
@@ -543,7 +544,7 @@ export default function AdminCompetitionsPage() {
     setExamForm({
       name: "",
       maxScore: 100,
-      date: new Date().toISOString().slice(0, 10),
+      date: localDateISO(),
       scores: activeEduGroupStudents.map((s) => ({ studentId: s.id, score: 0 })),
     });
     setShowAddExamModal(true);

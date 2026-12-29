@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/Toast";
 import { downloadFile } from "@/lib/download";
 import { eduAttendanceApi } from "@/lib/resources";
 import type { EduGroupItem } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 interface EduAttendanceModalProps {
   isOpen: boolean;
@@ -16,7 +17,7 @@ interface EduAttendanceModalProps {
 }
 
 export function EduAttendanceModal({ isOpen, onClose, eduGroup }: EduAttendanceModalProps) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateISO();
   const [attDate, setAttDate] = useState(today);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);

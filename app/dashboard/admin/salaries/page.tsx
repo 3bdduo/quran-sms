@@ -32,6 +32,7 @@ import { Loader } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { TeacherSalaryRecord } from "@/types";
+import { localDateISO, localMonthKey } from "@/lib/dates";
 
 interface TeacherOption {
   id?: string;
@@ -44,7 +45,7 @@ interface TeacherOption {
 import { useData } from "@/hooks/useData";
 
 export default function AdminSalariesPage() {
-  const currentMonthKey = new Date().toISOString().slice(0, 7); // "YYYY-MM"
+  const currentMonthKey = localMonthKey(); // "YYYY-MM"
   const [selectedMonth, setSelectedMonth] = useState(currentMonthKey);
 
   // الكاش يعرض الرواتب فوراً على أول رسمة لو اتحمّلت مسبقاً
@@ -83,7 +84,7 @@ export default function AdminSalariesPage() {
   const [deductionAmountInput, setDeductionAmountInput] = useState<number | string>(0);
   const [deductionReasonInput, setDeductionReasonInput] = useState("");
   const [salaryStatusInput, setSalaryStatusInput] = useState<"paid" | "unpaid" | "advance">("paid");
-  const [paidDateInput, setPaidDateInput] = useState(new Date().toISOString().slice(0, 10));
+  const [paidDateInput, setPaidDateInput] = useState(localDateISO());
   const [noteInput, setNoteInput] = useState("");
 
   // نافذة سجل رواتب معلم كامل
@@ -151,7 +152,7 @@ export default function AdminSalariesPage() {
       setDeductionAmountInput(existingRec.deductionAmount ? existingRec.deductionAmount : "");
       setDeductionReasonInput(existingRec.deductionReason ?? "");
       setSalaryStatusInput(existingRec.status || "paid");
-      setPaidDateInput(existingRec.paidDate || new Date().toISOString().slice(0, 10));
+      setPaidDateInput(existingRec.paidDate || localDateISO());
       setNoteInput(existingRec.note || "");
     } else {
       setIncentiveAmountInput("");
@@ -159,7 +160,7 @@ export default function AdminSalariesPage() {
       setDeductionAmountInput("");
       setDeductionReasonInput("");
       setSalaryStatusInput("paid");
-      setPaidDateInput(new Date().toISOString().slice(0, 10));
+      setPaidDateInput(localDateISO());
       setNoteInput("");
     }
 
@@ -181,7 +182,7 @@ export default function AdminSalariesPage() {
       setDeductionAmountInput(existingRec.deductionAmount ? existingRec.deductionAmount : "");
       setDeductionReasonInput(existingRec.deductionReason ?? "");
       setSalaryStatusInput(existingRec.status || "paid");
-      setPaidDateInput(existingRec.paidDate || new Date().toISOString().slice(0, 10));
+      setPaidDateInput(existingRec.paidDate || localDateISO());
       setNoteInput(existingRec.note || "");
     } else {
       setIncentiveAmountInput("");
@@ -189,7 +190,7 @@ export default function AdminSalariesPage() {
       setDeductionAmountInput("");
       setDeductionReasonInput("");
       setSalaryStatusInput("paid");
-      setPaidDateInput(new Date().toISOString().slice(0, 10));
+      setPaidDateInput(localDateISO());
       setNoteInput("");
     }
   }
@@ -254,7 +255,7 @@ export default function AdminSalariesPage() {
         deductionReason: teacher.deductionReason || undefined,
         status: "paid",
         amount: net,
-        paidDate: new Date().toISOString().slice(0, 10),
+        paidDate: localDateISO(),
       });
       showToast(`تم تسجيل صرف راتب ${teacher.full_name || teacher.username} بنجاح`, "success");
       loadData(selectedMonth);

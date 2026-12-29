@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import type { Student, EduGroupItem, ExamItem } from "@/types";
 
 import { useData } from "@/hooks/useData";
+import { localDateISO } from "@/lib/dates";
 
 export default function TeacherDashboard() {
   const { user } = useAuth();
@@ -37,7 +38,7 @@ export default function TeacherDashboard() {
 
   useEffect(() => {
     if (isEduTeacher && user?.eduGroupId) {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = localDateISO();
       eduAttendanceApi.find(user.eduGroupId, today).then((att) => {
         setTodayPresentCount(att.filter((a) => a.status === "حاضر").length);
       }).catch(() => undefined);

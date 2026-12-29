@@ -20,6 +20,7 @@ import { Loader, Spinner } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import { StatCard } from "@/components/dashboard/StatCard";
 import type { GroupItem } from "@/types";
+import { localDateISO, localMonthKey } from "@/lib/dates";
 
 /* ================================================================
    Modal: تعديل قيمة اشتراك طالب واحد
@@ -138,7 +139,7 @@ import type { SchoolSettings } from "@/types";
    الصفحة الرئيسية
 ================================================================ */
 export default function AdminPaymentsPage() {
-  const currentMonthKey = new Date().toISOString().slice(0, 7);
+  const currentMonthKey = localMonthKey();
   const [monthKey, setMonthKey] = useState(currentMonthKey);
   const [selectedGroupId, setSelectedGroupId] = useState("");
   const [selectedGroupName, setSelectedGroupName] = useState("");
@@ -248,7 +249,7 @@ export default function AdminPaymentsPage() {
       await paymentsApi.updateMonth(studentId, monthKey, {
         status: newStatus,
         amount: currentAmount || defaultFee,
-        paidDate: newStatus === "paid" ? new Date().toISOString().slice(0, 10) : undefined,
+        paidDate: newStatus === "paid" ? localDateISO() : undefined,
       });
 
       setStudentsPayments((prev) =>

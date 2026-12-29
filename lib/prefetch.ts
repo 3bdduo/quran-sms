@@ -5,13 +5,14 @@ import {
   attendanceApi, memorizationApi, examsApi, filesVaultApi,
 } from "@/lib/resources";
 import { prefetchData } from "@/hooks/useData";
+import { localMonthKey } from "./dates";
 
 // ============================================================================
 // تسخين الكاش الفوري: أول ما الموقع يفتح أو المستخدم يسجّل دخول، بنبعت طلبات كل صفحات لوحته
 // وتتخزن في الكاش المتزامن — فأي صفحة يدخلها تفتح على Frame 0 بدون لودر ولا انتظار.
 // ============================================================================
 
-const currentMonthKey = () => new Date().toISOString().slice(0, 7);
+const currentMonthKey = () => localMonthKey();
 
 /** الصفحات اللي كل دور بيستخدمها — بنحمّل كودها مقدمًا */
 export const ROLE_ROUTES: Record<string, string[]> = {

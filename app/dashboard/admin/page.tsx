@@ -12,8 +12,9 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { useData } from "@/hooks/useData";
 
 import type { DashboardStats, ContactMessageItem } from "@/types";
+import { localMonthKey } from "@/lib/dates";
 
-const currentMonthKey = new Date().toISOString().slice(0, 7);
+const currentMonthKey = localMonthKey();
 
 const exportButtons = [
   { label: "كشف الطلاب", icon: FileSpreadsheet, path: "/exports/students.xlsx", filename: "كشف-الطلاب.xlsx" },

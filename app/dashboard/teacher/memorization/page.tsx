@@ -19,6 +19,7 @@ import { useToast } from "@/components/ui/Toast";
 import { Loader } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import type { Student, MemorizationEntry } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 export default function TeacherMemorizationPage() {
   const { user } = useAuth();
@@ -33,7 +34,7 @@ export default function TeacherMemorizationPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingEntry, setEditingEntry] = useState<MemorizationEntry | null>(null);
   const [form, setForm] = useState({
-    date: new Date().toISOString().slice(0, 10),
+    date: localDateISO(),
     addedAmount: "",
     totalAfter: "",
     teacherNote: "",
@@ -132,7 +133,7 @@ export default function TeacherMemorizationPage() {
           onClick={() => {
             setEditingEntry(null);
             setForm({
-              date: new Date().toISOString().slice(0, 10),
+              date: localDateISO(),
               addedAmount: "",
               totalAfter: selectedStudent?.memorized_amount || "",
               teacherNote: "",

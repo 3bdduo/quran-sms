@@ -16,11 +16,12 @@ import { useToast } from "@/components/ui/Toast";
 import { Loader } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import type { AttendanceGroupRecord } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 export default function TeacherAttendancePage() {
   const { user } = useAuth();
   const router = useRouter();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateISO();
   const [selectedDate, setSelectedDate] = useState(today);
   
   const [groups, setGroups] = useState<any[]>([]);

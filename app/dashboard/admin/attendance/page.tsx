@@ -18,10 +18,11 @@ import { Loader, Spinner } from "@/components/ui/Loader";
 import { Button } from "@/components/ui/Button";
 import { useData } from "@/hooks/useData";
 import type { GroupItem, EduGroupItem, AttendanceGroupRecord } from "@/types";
+import { localDateISO } from "@/lib/dates";
 
 export default function AdminAttendancePage() {
   const [tab, setTab] = useState<"regular" | "edu">("regular");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateISO();
   const [selectedDate, setSelectedDate] = useState(today);
 
   // Groups من الكاش فوراً
