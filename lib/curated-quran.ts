@@ -12,6 +12,26 @@ export interface QuranWebResource {
 
 export const RECOMMENDED_QURAN_RESOURCES: QuranWebResource[] = [
   {
+    id: "quranenc",
+    title: "موسوعة القرآن الكريم (QuranEnc)",
+    category: "النص والترجمة والتفسير",
+    description:
+      "المصدر الرسمي اللي الموقع بياخد منه نص القرآن والترجمات والتفسير، بإشراف IslamHouse. النص بيتعرض زي ما هو مع اسم المصدر وإصداره.",
+    url: "https://quranenc.com/ar/home",
+    badge: "مصدر الموقع الرسمي",
+    featured: true,
+  },
+  {
+    id: "hadeethenc",
+    title: "موسوعة الحديث النبوي (HadeethEnc)",
+    category: "الحديث وعلومه",
+    description:
+      "أحاديث النبي ﷺ مشروحة ومترجمة للغات العالم بإشراف IslamHouse. الموقع بيربط بيهم مباشرة من غير ما يخزّن ملفاتهم.",
+    url: "https://hadeethenc.com/ar/home",
+    badge: "مصدر الحديث الرسمي",
+    featured: true,
+  },
+  {
     id: "quran-com",
     title: "منصة القرآن الكريم التفاعلية (Quran.com)",
     category: "المصاحف والتلاوات",

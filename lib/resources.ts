@@ -513,3 +513,71 @@ export const filesVaultApi = {
 
   remove: (id: string) => api.delete<{ message: string }>(`/files/${id}`, true),
 };
+
+// 24. المحتوى القرآني (QuranEnc) والحديث (HadeethEnc)
+// كل النص بيتجاب من QuranEnc وقت العرض — مفيش أي نص مخزّن في المشروع،
+// وكل آية/مقطع بيرجع معاه سطر مصدره جاهز للعرض.
+export interface QuranSource {
+  key: string;
+  kind: "translation" | "tafsir";
+  apiFamily: "translation" | "tafsir";
+  title: string;
+  language: string;
+  direction: "rtl" | "ltr";
+  version: string | null;
+  versionSource: "api" | "curated";
+  source: string;
+}
+
+export interface QuranTranslationAya {
+  id: string | null;
+  sura: number;
+  aya: number;
+  arabic_text: string;
+  translation: string;
+  footnotes?: string | null;
+  source: string;
+  source_key: string;
+}
+
+export interface QuranTafsirPassage {
+  id: number | null;
+  sura: number;
+  from_aya: number;
+  to_aya: number;
+  type: string | null;
+  text: string;
+  source: string;
+  source_key: string;
+}
+
+export type QuranAya = QuranTranslationAya | QuranTafsirPassage;
+
+export interface QuranSuraResponse {
+  source: QuranSource;
+  sura: number;
+  count: number;
+  ayas: QuranAya[];
+}
+
+export interface QuranHadithSources {
+  attribution: string;
+  site: string;
+  downloads: string;
+  note: string;
+}
+
+export const quranContentApi = {
+  sources: (kind?: "translation" | "tafsir") =>
+    api.get<{ count: number; sources: QuranSource[] }>(
+      "/quran-content/sources",
+      kind ? { kind } : undefined
+    ),
+  sura: (key: string, sura: number) =>
+    api.get<QuranSuraResponse>(`/quran-content/sources/${key}/sura/${sura}`),
+  aya: (key: string, sura: number, aya: number) =>
+    api.get<{ source: QuranSource; aya: QuranAya }>(
+      `/quran-content/sources/${key}/aya/${sura}/${aya}`
+    ),
+  hadithSources: () => api.get<QuranHadithSources>("/quran-content/hadith-sources"),
+};
