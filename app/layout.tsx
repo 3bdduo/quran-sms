@@ -6,7 +6,6 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { AppBootstrap } from "@/components/ui/AppBootstrap";
 import { FormValidator } from "@/components/ui/FormValidator";
-import { AssistantWidget } from "@/components/ui/AssistantWidget";
 import { RouteProgressBar } from "@/components/ui/RouteProgressBar";
 import { API_URL } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
@@ -123,7 +122,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {children}
                 <AppBootstrap />
                 <FormValidator />
-                <AssistantWidget />
               </ToastProvider>
             </AuthProvider>
           </ThemeProvider>
